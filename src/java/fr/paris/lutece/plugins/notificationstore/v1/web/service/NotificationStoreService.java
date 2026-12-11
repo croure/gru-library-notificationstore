@@ -36,6 +36,7 @@ package fr.paris.lutece.plugins.notificationstore.v1.web.service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import fr.paris.lutece.plugins.grubusiness.business.demand.DemandCategory;
 import fr.paris.lutece.plugins.grubusiness.business.demand.TemporaryStatus;
@@ -399,6 +400,23 @@ public class NotificationStoreService extends AbstractCacheableService
 
 	return list.stream( ).filter(e -> strTypeId.equals (  String.valueOf ( e.getIdDemandType( ) ) ) )
 		.findFirst( ).orElse( null );
+    }
+
+    /**
+     * get demand types by application code.
+     *
+     * @param strAppCode
+     *            the application code
+     * @return the list of demand types for this application code (empty list if none)
+     */
+    public List<DemandType> getDemandTypeByAppCode( String strAppCode )
+    {
+	if ( strAppCode == null ) return new ArrayList<>( );
+
+	List<DemandType> list = getDemandTypes( );
+
+	return list.stream( ).filter( e -> strAppCode.equals( e.getAppCode( ) ) )
+		.collect( Collectors.toList( ) );
     }
 
     /**
